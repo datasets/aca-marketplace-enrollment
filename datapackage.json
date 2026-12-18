@@ -1,0 +1,210 @@
+{
+  "name": "aca-marketplace-enrollment",
+  "title": "ACA Marketplace (Obamacare) Sign-ups by State, 2017-2026",
+  "description": "How many people signed up for health insurance through the Affordable Care Act marketplaces in each state during open enrollment, every year from 2017 to 2026, with new and returning consumers, subsidies and average premiums. Sign-ups doubled from 11.4 million in 2020 to 24.3 million in 2025, then fell to 23.1 million in 2026, when the average premium after subsidies rose from $113 to $178 a month. Florida alone has one in five sign-ups. From the Centers for Medicare & Medicaid Services.",
+  "status": "structured",
+  "version": "2026.12.0",
+  "keywords": [
+    "Affordable Care Act",
+    "ACA",
+    "Obamacare",
+    "health insurance",
+    "marketplace",
+    "open enrollment",
+    "HealthCare.gov",
+    "premium tax credits",
+    "subsidies",
+    "CMS",
+    "Florida",
+    "Texas"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Work of the US federal government (Centers for Medicare & Medicaid Services): public domain in the United States.",
+      "path": "https://www.cms.gov/about-cms/web-policies-important-links/web-policies/website-policies"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CMS, Marketplace Open Enrollment Period Public Use Files: State-Level Public Use File, plan years 2017-2026",
+      "path": "https://www.cms.gov/data-research/statistics-trends-and-reports/marketplace-products",
+      "version": "retrieved 2026-12-19; one file per year in archive/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "resources": [
+    {
+      "name": "national",
+      "path": "data/national.csv",
+      "title": "Marketplace sign-ups in the US, one row per plan year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Plan year."
+          },
+          {
+            "name": "plan_selections",
+            "type": "integer",
+            "description": "Plan selections in all 50 states and DC (sum of states)."
+          },
+          {
+            "name": "new_consumers",
+            "type": "integer",
+            "description": "Plan selections by new consumers."
+          },
+          {
+            "name": "returning_consumers",
+            "type": "integer",
+            "description": "Plan selections by returning consumers."
+          },
+          {
+            "name": "consumers_with_aptc",
+            "type": "integer",
+            "description": "Consumers with an advance premium tax credit."
+          },
+          {
+            "name": "healthcare_gov_states",
+            "type": "integer",
+            "description": "Number of states (including DC) using HealthCare.gov that year."
+          }
+        ]
+      }
+    },
+    {
+      "name": "state-enrollment",
+      "path": "data/state-enrollment.csv",
+      "title": "Marketplace sign-ups, subsidies and premiums by state, one row per state and plan year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "state"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Plan year (open enrollment runs from 1 November of the year before)."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State postal code (DC included)."
+          },
+          {
+            "name": "platform",
+            "type": "string",
+            "description": "HealthCare.gov (federal platform) or State-based marketplace.",
+            "constraints": {
+              "enum": [
+                "HealthCare.gov",
+                "State-based"
+              ]
+            }
+          },
+          {
+            "name": "plan_selections",
+            "type": "integer",
+            "description": "Consumers who selected a Marketplace plan or were automatically re-enrolled during open enrollment."
+          },
+          {
+            "name": "new_consumers",
+            "type": "integer",
+            "description": "Plan selections by consumers new to the Marketplace."
+          },
+          {
+            "name": "returning_consumers",
+            "type": "integer",
+            "description": "Plan selections by consumers re-enrolling (active and automatic)."
+          },
+          {
+            "name": "consumers_with_aptc",
+            "type": "integer",
+            "description": "Consumers with an advance premium tax credit (subsidy)."
+          },
+          {
+            "name": "average_premium",
+            "type": "number",
+            "description": "Average monthly premium before subsidies, US dollars; blank where CMS did not report it."
+          },
+          {
+            "name": "average_premium_after_aptc",
+            "type": "number",
+            "description": "Average monthly premium after the advance premium tax credit, US dollars; blank where CMS did not report it."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "sign-ups",
+      "title": "ACA sign-ups doubled from 2020 to 24 million in 2025, then fell in 2026",
+      "description": "People who selected a Marketplace plan during open enrollment, all states, plan years 2017-2026, millions.",
+      "resources": [
+        "national"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.plan_selections)/1e6",
+            "as": "m"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#0e7490"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "ordinal",
+            "axis": {
+              "title": null,
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "m",
+            "type": "quantitative",
+            "axis": {
+              "title": "Plan selections (millions)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "type": "ordinal",
+              "title": "Plan year"
+            },
+            {
+              "field": "plan_selections",
+              "type": "quantitative",
+              "format": ",",
+              "title": "Sign-ups"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
