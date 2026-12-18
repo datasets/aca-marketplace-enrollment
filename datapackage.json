@@ -106,7 +106,7 @@
           {
             "name": "platform",
             "type": "string",
-            "description": "HealthCare.gov (federal platform) or State-based marketplace.",
+            "description": "Enrollment platform: HealthCare.gov (the federal platform, also used by some state-run marketplaces) or State-based (the state's own platform).",
             "constraints": {
               "enum": [
                 "HealthCare.gov",

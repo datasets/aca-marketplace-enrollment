@@ -2,17 +2,17 @@ Sign-ups for health insurance through the Affordable Care Act marketplaces doubl
 
 ## What stands out
 
-- **The South drove the boom.** Texas went from 1.1 million sign-ups for 2020 to 4.2 million for 2026, and Louisiana, Mississippi, Georgia and Alabama each roughly tripled. Florida, with 4.5 million, has one in five of all sign-ups; Florida, Texas and Georgia together have 43%.
-- **2026 brought the first fall since 2020.** Sign-ups dropped most in North Carolina (22%), Ohio (20%), West Virginia and Indiana (17%) and Delaware (16%).
-- **Most people get a subsidy**: 87% of 2026 sign-ups had an advance premium tax credit. The average premium after subsidies was $157 a month for 2017, fell to $113 for 2025 and rose to $178 for 2026.
+- **The South drove the boom.** Texas went from 1.1 million sign-ups for 2020 to 4.2 million for 2026, and Louisiana and Mississippi more than tripled, with Georgia and Alabama close behind. Florida, with 4.5 million, has one in five of all sign-ups; Florida, Texas and Georgia together have 43%.
+- **2026 brought the first fall since 2020.** Sign-ups dropped most in North Carolina (22%), Ohio (20%), West Virginia and Indiana (17%), and Arizona and Delaware (16%).
+- **Most people get a subsidy**: 87% of 2026 sign-ups had an advance premium tax credit. The average premium after subsidies fell to $113 a month for 2025 and rose to $178 for 2026.
 - **New customers have slowed**: 3.6 million new consumers for 2026, against 5.2 million for 2024.
 
 ## Data
 
 - `data/national.csv`: one row per plan year, 2017 to 2026: total sign-ups (plan selections), new and returning consumers, consumers with subsidies, and how many states used HealthCare.gov.
-- `data/state-enrollment.csv`: one row per state and plan year (510 rows), with platform (HealthCare.gov or a state-run marketplace), sign-ups, new and returning consumers, consumers with subsidies and average monthly premiums before and after subsidies.
+- `data/state-enrollment.csv`: one row per state and plan year (510 rows), with platform (whether the state used the federal HealthCare.gov enrollment platform; some states run their own marketplace on it), sign-ups, new and returning consumers, consumers with subsidies and average monthly premiums before and after subsidies.
 
-Sign-ups are plan selections made, or automatic re-enrollments, during each year's open enrollment period (from 1 November of the year before; end dates vary by state); they are not the number of people who paid and kept coverage, which is lower. Average premiums after subsidies in this README are national averages weighted by sign-ups, over states with figures (a few state-run marketplaces did not report premiums in 2017 and 2019). 2015 and 2016 are left out because CMS's files for those years cover only HealthCare.gov states.
+Sign-ups are plan selections made, or automatic re-enrollments, during each year's open enrollment period (from 1 November of the year before; end dates vary by state); they are not the number of people who paid and kept coverage, which is lower. Average premiums after subsidies in this README are national averages weighted by sign-ups, over states with figures: some state-run marketplaces did not report premiums in some years (California, DC, New York and Washington in 2017; Idaho in 2019-2021; Nevada in 2020-2022), so averages for those years are not fully comparable. A few source oddities are kept as published (Kentucky 2017 reports almost no returning consumers). 2015 and 2016 are left out because CMS's files for those years cover only HealthCare.gov states.
 
 ## Source and licence
 
