@@ -1,7 +1,7 @@
 {
   "name": "aca-marketplace-enrollment",
   "title": "ACA Marketplace (Obamacare) Sign-ups by State, 2017-2026",
-  "description": "How many people signed up for health insurance through the Affordable Care Act marketplaces in each state during open enrollment, every year from 2017 to 2026, with new and returning consumers, subsidies and average premiums. Sign-ups doubled from 11.4 million in 2020 to 24.3 million in 2025, then fell to 23.1 million in 2026, when the average premium after subsidies rose from $113 to $178 a month. Florida alone has one in five sign-ups. From the Centers for Medicare & Medicaid Services.",
+  "description": "ACA marketplace sign-ups doubled from 11.4 million in 2020 to 24.3 million in 2025, then fell to 23.1 million in 2026, when the average premium after subsidies rose from $113 to $178 a month; Florida alone has one in five sign-ups. How many people signed up for health insurance through the Affordable Care Act marketplaces in each state during open enrollment, every year from 2017 to 2026, with new and returning consumers, subsidies and average premiums, from the Centers for Medicare & Medicaid Services.",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
@@ -172,7 +172,7 @@
         ],
         "mark": {
           "type": "bar",
-          "color": "#0e7490"
+          "color": "#111827"
         },
         "encoding": {
           "x": {
