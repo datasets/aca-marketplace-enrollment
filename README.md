@@ -4,7 +4,7 @@ Sign-ups for health insurance through the Affordable Care Act marketplaces doubl
 
 - **The South drove the boom.** Texas went from 1.1 million sign-ups for 2020 to 4.2 million for 2026, and Louisiana and Mississippi more than tripled, with Georgia and Alabama close behind. Florida, with 4.5 million, has one in five of all sign-ups; Florida, Texas and Georgia together have 43%.
 - **2026 brought the first fall since 2020.** Sign-ups dropped most in North Carolina (22%), Ohio (20%), West Virginia and Indiana (17%), and Arizona and Delaware (16%).
-- **Most people get a subsidy**: 87% of 2026 sign-ups had an advance premium tax credit. The average premium after subsidies fell to $113 a month for 2025 and rose to $178 for 2026.
+- **Most people get a subsidy**: 87% of 2026 sign-ups had an advance premium tax credit. The average premium after subsidies was $111 a month for 2024 and $113 for 2025, then rose to $178 for 2026.
 - **New customers have slowed**: 3.6 million new consumers for 2026, against 5.2 million for 2024.
 
 ## Data
